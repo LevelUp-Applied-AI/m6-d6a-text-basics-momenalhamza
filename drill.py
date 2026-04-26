@@ -29,9 +29,21 @@ def preprocess_text(text, stop_words):
         List of cleaned, lowercase token strings with punctuation
         and stop words removed.
     """
-    # TODO: Call nlp(text), iterate tokens, skip token.is_punct and
-    #       token.is_space, lowercase token.text, drop stop words
-    pass
+    doc = nlp(text)
+    result = []
+
+    for token in doc:
+        if token.is_punct or token.is_space:
+            continue
+
+        word = token.text.lower()
+
+        if word in stop_words:
+            continue
+
+        result.append(word)
+
+    return result
 
 
 def extract_linguistic_annotations(text):
@@ -44,8 +56,15 @@ def extract_linguistic_annotations(text):
         List of (token_text, pos_tag, dep_label) tuples — one per
         token. Use spaCy's .text, .pos_, and .dep_ attributes.
     """
-    # TODO: Process text with spaCy and build annotation tuples
-    pass
+    doc = nlp(text)
+    result = []
+
+    for token in doc:
+        result.append(
+            (token.text, token.pos_, token.dep_)
+        )
+
+    return result
 
 
 def extract_entities(text):
@@ -59,8 +78,15 @@ def extract_entities(text):
         appearance order. Use doc.ents and each entity's .text
         and .label_ attributes.
     """
-    # TODO: Process text with spaCy and extract entity tuples
-    pass
+    doc = nlp(text)
+    result = []
+
+    for ent in doc.ents:
+        result.append(
+            (ent.text, ent.label_)
+        )
+
+    return result
 
 
 if __name__ == "__main__":
